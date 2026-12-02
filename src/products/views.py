@@ -56,12 +56,12 @@ def product_detail(request, category_slug, pk):
                 comment.product = product
                 comment.save()
                 messages.success(request, "Thank you for your rating.")
-
+            request.session["empty_form"] = True
             return redirect("product_detail", category_slug=category_slug, pk=product.pk)
     else:
         # Pre-fill form for authenticated user with existing comment (if any)
         initial = {}
-        if request.user.is_authenticated:
+        if request.user.is_authenticated and not request.session.pop("empty_form", False):
             existing = product.comments.filter(user=request.user).first()
             if existing:
                 initial = {"rating": existing.rating, "text": existing.text}
