@@ -5,7 +5,6 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 
-
 # NEW model.
 class Tag(models.Model):
     name = models.CharField(max_length=50, unique=True, null=False, blank=False)
@@ -18,6 +17,7 @@ class Tag(models.Model):
     class Meta:
         ordering = ["name"]
         verbose_name_plural = "Tags"
+
 
 # Create your models here.
 class Category(models.Model):
