@@ -21,7 +21,6 @@ class Tag(models.Model):
         verbose_name_plural = "Tags"
 
 
-
 class Category(models.Model):
     """Defines a Category class and represents product category"""
 
@@ -75,7 +74,6 @@ class Product(models.Model):
         """Return a readable text representation of the category:"""
 
         return self.name
-
 
 
 class Comment(models.Model):
