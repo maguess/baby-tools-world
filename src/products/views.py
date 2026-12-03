@@ -1,7 +1,7 @@
 from django.contrib import messages
 from django.db.models import Avg, Count
+from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
-from django.http import HttpResponse, HttpRequest
 
 from .forms import CommentForm
 from .models import Category, Comment, Product
