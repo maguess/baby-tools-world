@@ -336,5 +336,5 @@ In order to overwrite predefined environment configuration in the app, you can s
 option to the command like below:
 
 ```bash
-docker run --rm -it --name baby-tools-world -p 8000:8000 baby-tools-world:local
+docker run --rm -it -p 8000:8000 --env-file .env baby-tools-world:local
 ```
